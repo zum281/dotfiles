@@ -102,10 +102,5 @@
     "mode": "replace",
     "verbs": ["WIP"]
   },
-  "statusLine": {
-    "command": "~/.claude/statusline",
-    "type": "command"
-  },
-  "theme": "custom:abyss",
-  "tui": "fullscreen"
+  "theme": "custom:abyss"
 }
