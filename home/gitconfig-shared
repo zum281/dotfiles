@@ -25,10 +25,10 @@
 	# ansi maps to the terminal palette, which wezterm sets to abyss
 	syntax-theme = ansi
 	# diff chrome in abyss hexes (same as config/claude/themes/abyss.json)
-	minus-style = "#FF7979"
-	minus-emph-style = "#FFA0A0" bold underline
-	plus-style = "#7FCF78"
-	plus-emph-style = "#A3E39A" bold underline
+	minus-style = syntax "#3D1F22"
+	minus-emph-style = syntax "#6E2B30" bold
+	plus-style = syntax "#1F3320"
+	plus-emph-style = syntax "#2F5A31" bold
 	line-numbers-minus-style = "#FF7979"
 	line-numbers-plus-style = "#7FCF78"
 	line-numbers-zero-style = "#605C4D"
