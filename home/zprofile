@@ -2,7 +2,6 @@ source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/brew.zsh"
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/s/dotfiles"
-
 export VOLTA_HOME="$HOME/.volta"
 export BREW_PATH="/opt/homebrew"
 export CARGO_PATH="$HOME/.cargo/bin"
