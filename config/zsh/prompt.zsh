@@ -10,6 +10,11 @@ zstyle :prompt:pure:path color '#FF9633'
 zstyle :prompt:pure:git:branch color '#F5F5DC'
 zstyle :prompt:pure:git:arrow color '#87CEEB'
 zstyle :prompt:pure:prompt:success color '#FF9633'
+zstyle :prompt:pure:execution_time color '#605C4D'
+zstyle :prompt:pure:git:stash show yes
+zstyle :prompt:pure:environment:node_version show yes
+# trailing space: the glyph renders wider than one cell
+zstyle :prompt:pure:environment:node_version symbol '⬢ '
 
 prompt_precmd() {
   # must stay first, or $? is lost
