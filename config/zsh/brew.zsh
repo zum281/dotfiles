@@ -7,5 +7,5 @@ if [[ ! -s $brew_env ]] && command -v brew >/dev/null 2>&1; then
   brew shellenv >| "$brew_env"
 fi
 
-[[ -r $brew_env ]] && souce "$brew_env"
+[[ -r $brew_env ]] && source "$brew_env"
 unset brew_env
