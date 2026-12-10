@@ -18,6 +18,7 @@ vim.opt.incsearch = true
 vim.opt.grepprg = "rg --vimgrep"
 
 vim.opt.signcolumn = "yes"
+vim.opt.updatetime = 250
 vim.opt.showmatch = true
 vim.opt.cmdheight = 1
 vim.opt.winblend = 0

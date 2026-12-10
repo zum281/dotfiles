@@ -3,6 +3,8 @@ vim.api.nvim_create_user_command("Format", function()
 end, { desc = "Format current buffer" })
 
 -- :Compile {cmd} runs a command async into quickfix; :Recompile re-runs it.
+-- A new run cancels one still in progress
+local job = require("zusk.job")
 local last_compile_cmd = nil
 
 local function compile(cmd)
@@ -13,28 +15,16 @@ local function compile(cmd)
 	end
 	last_compile_cmd = cmd
 
-	vim.fn.setqflist({}, " ", { title = "Compile: " .. cmd, lines = {} })
 	vim.notify("Compile: " .. cmd)
 
-	local function append(_, data)
-		if data then
-			vim.fn.setqflist({}, "a", { lines = data })
-		end
-	end
-
-	vim.fn.jobstart(cmd, {
-		stdout_buffered = true,
-		stderr_buffered = true,
-		on_stdout = append,
-		on_stderr = append,
-		on_exit = function(_, code)
-			vim.cmd("cwindow")
-			vim.notify(
-				("Compile finished (exit %d): %s"):format(code, cmd),
-				code == 0 and vim.log.levels.INFO or vim.log.levels.ERROR
-			)
-		end,
-	})
+	job.run("Compile", { vim.o.shell, vim.o.shellcmdflag, cmd }, { text = true }, function(out)
+		vim.fn.setqflist({}, " ", { title = "Compile: " .. cmd, lines = job.lines(out) })
+		vim.cmd("cwindow")
+		vim.notify(
+			("Compile finished (exit %d): %s"):format(out.code, cmd),
+			out.code == 0 and vim.log.levels.INFO or vim.log.levels.ERROR
+		)
+	end)
 end
 
 vim.api.nvim_create_user_command("Compile", function(o)

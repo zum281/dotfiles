@@ -34,11 +34,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
--- highlight yanked text
-vim.api.nvim_create_autocmd("TextYankPost", {
+-- highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 	group = augroup,
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
