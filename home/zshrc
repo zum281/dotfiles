@@ -16,40 +16,10 @@ ZSH_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 
 source "$ZSH_CONF/less_colors"
 
-##############
-### PROMPT ###
-##############
-
-autoload -Uz vcs_info
-precmd() { vcs_info }
-zstyle ':vcs_info:git:*' formats '%b%m '
-zstyle ':vcs_info:git*+set-message:*' hooks git-status
-
-+vi-git-status() {
-  local counts behind ahead
-  local -a lines
-  local staged unstaged
-  lines=("${(@f)$(git status --porcelain 2>/dev/null)}")
-  staged=${#${(M)lines:#[^ ?]*}}
-  unstaged=${#${(M)lines:#?[^ ?]*}}
-  (( staged )) && hook_com[misc]+=" %F{#A3E39A}+$staged%f"
-  (( unstaged )) && hook_com[misc]+=" %F{#F0E68C}!$unstaged%f"
-
-  counts=$(git rev-list --left-right --count '@{upstream}...HEAD' 2>/dev/null) || return 0
-  behind=${counts%%$'\t'*}
-  ahead=${counts##*$'\t'}
-
-  (( ahead )) && hook_com[misc]+=" %F{#87CEEB}⇡$ahead%f"
-  (( behind )) && hook_com[misc]+=" %F{#87CEEB}⇣$behind%f"
-}
-
-setopt PROMPT_SUBST
-PROMPT='%F{#FF9633}%~%f %F{#F5F5DC}${vcs_info_msg_0_}%f%F{#FF9633}%f '
-
-
 #####################
 ### Config modules ##
 #####################
+source "$ZSH_CONF/prompt.zsh"
 source "$ZSH_CONF/plugins.zsh"
 source "$ZSH_CONF/completion.zsh"
 source "$ZSH_CONF/history.zsh"

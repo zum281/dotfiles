@@ -19,5 +19,6 @@ No emojis. Short, concise responses.
 
 - Root cause before workaround.
 - Understand existing code before changing it.
+- All file edits must be done using the Edit tool.
 - Unsure what user wants: ask, don't guess.
 - Global file: stack-agnostic, no project assumptions.
