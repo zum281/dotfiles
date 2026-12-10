@@ -23,19 +23,19 @@ source "$ZSH_CONF/less_colors"
 autoload -Uz vcs_info
 precmd() { vcs_info }
 zstyle ':vcs_info:git:*' formats '%b%m '
-zstyle ':vsc_info:git*+set-message:*' hooks git-status
+zstyle ':vcs_info:git*+set-message:*' hooks git-status
 
-vi-git-status() {
++vi-git-status() {
   local counts behind ahead
   local -a lines
   local staged unstaged
   lines=("${(@f)$(git status --porcelain 2>/dev/null)}")
-  staged=${#${(M)lines:#?[^ ?]*}}
-  unstaged=${#${(M)lines:#[^ ?]*}}
+  staged=${#${(M)lines:#[^ ?]*}}
+  unstaged=${#${(M)lines:#?[^ ?]*}}
   (( staged )) && hook_com[misc]+=" %F{#A3E39A}+$staged%f"
   (( unstaged )) && hook_com[misc]+=" %F{#F0E68C}!$unstaged%f"
 
-  counts=$(git rev-list --left-right --couint '@{upstream}...HEAD' 2>/dev/null) || return 0
+  counts=$(git rev-list --left-right --count '@{upstream}...HEAD' 2>/dev/null) || return 0
   behind=${counts%%$'\t'*}
   ahead=${counts##*$'\t'}
 
