@@ -1,6 +1,4 @@
-if command -v brew >/dev/null 2>&1; then
-    eval "$(brew shellenv)"
-fi
+source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/brew.zsh"
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export DOTFILES="$HOME/s/dotfiles"
