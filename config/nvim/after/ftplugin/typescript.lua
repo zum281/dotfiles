@@ -33,7 +33,7 @@ vim.api.nvim_buf_create_user_command(0, "Lint", function()
 					filename = file.filePath,
 					lnum = msg.line,
 					col = msg.column,
-					text = msg.message .. (msg.ruleId and (" [" .. msg.ruleID .. "] ") or ""),
+					text = msg.message .. (msg.ruleId and (" [" .. msg.ruleId .. "] ") or ""),
 					type = msg.severity == 2 and "E" or "W",
 				})
 			end
