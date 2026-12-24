@@ -19,6 +19,10 @@ set("n", "<leader>yy", function() -- show file path
 	print("file:", path)
 end, { desc = "Copy full file path" })
 
+set("n", "<leader><leader>", function()
+	require("oil").open_float(nil, { preview = {} })
+end, { desc = "Toggle file explorer" })
+
 -- gitsigns — hunk navigation and staging
 set("n", "]h", function()
 	require("gitsigns").next_hunk()

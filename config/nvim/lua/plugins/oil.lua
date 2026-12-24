@@ -29,6 +29,18 @@ local function ensure_header(bufnr)
 	vim.api.nvim_buf_set_extmark(bufnr, ns, 0, #prefix, { end_col = #header, hl_group = "OilDirHeader" })
 end
 
+-- The header parses as an id 0 entry named after the directory. Oil only special-cases id 0
+-- when the name is "..", so previewing the header throws "Entry 0 missing parent url".
+local oil = require("oil")
+local get_cursor_entry = oil.get_cursor_entry
+oil.get_cursor_entry = function()
+	local entry = get_cursor_entry()
+	if entry and entry.id == 0 and entry.name ~= ".." then
+		return nil
+	end
+	return entry
+end
+
 vim.api.nvim_create_autocmd("User", {
 	pattern = "OilEnter",
 	callback = function(args)

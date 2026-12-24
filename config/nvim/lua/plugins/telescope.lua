@@ -10,7 +10,7 @@ require("telescope").setup({
 })
 
 local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<leader><leader>", builtin.find_files, { desc = "Find files" })
+vim.keymap.set("n", "<leader>f", builtin.find_files, { desc = "Find files" })
 vim.keymap.set("n", "<leader>/", builtin.live_grep, { desc = "Grep" })
 vim.keymap.set("n", "<leader>.", builtin.lsp_document_symbols, { desc = "Document symbols" })
 vim.keymap.set("n", "<leader>,", builtin.jumplist, { desc = "Jumplist" })
