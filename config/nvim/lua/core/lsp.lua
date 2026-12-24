@@ -43,7 +43,16 @@ vim.lsp.enable({
 })
 
 vim.diagnostic.config({
-	virtual_lines = { current_line = true },
+	-- virtual_lines = { current_line = true },
+	virtual_text = {
+		spacing = 4,
+		source = "if_many",
+		prefix = "●",
+		format = function(diagnostic)
+			return string.format("%s (%s: %s)", diagnostic.message, diagnostic.source, diagnostic.code)
+		end,
+	},
+	severity_sort = true,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
