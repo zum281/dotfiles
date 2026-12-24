@@ -4,7 +4,6 @@
     "commit": "",
     "pr": ""
   },
-  "autoCompactWindow": 65,
   "autoMemoryEnabled": false,
   "autoUpdatesChannel": "stable",
   "awaySummaryEnabled": false,
@@ -14,12 +13,23 @@
   "editorMode": "vim",
   "enableArtifact": false,
   "enabledPlugins": {
-    "caveman@caveman": true,
     "clangd-lsp@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
+    "cowork-plugin-management@synced": false,
+    "customer-support@synced": false,
+    "data@synced": false,
+    "design@synced": false,
+    "engineering@synced": false,
+    "enterprise-search@synced": false,
+    "finance@synced": false,
+    "human-resources@synced": false,
+    "legal@synced": false,
     "lua-lsp@claude-plugins-official": true,
+    "marketing@synced": false,
+    "operations@synced": false,
+    "product-management@synced": false,
     "rust-analyzer-lsp@claude-plugins-official": true,
+    "sales@synced": false,
+    "terse@terse": true,
     "typescript-lsp@claude-plugins-official": true
   },
   "env": {
@@ -35,9 +45,9 @@
     "DISABLE_TELEMETRY": "1"
   },
   "extraKnownMarketplaces": {
-    "caveman": {
+    "terse": {
       "source": {
-        "repo": "JuliusBrussee/caveman",
+        "repo": "lowenbjer/claude-terse",
         "source": "github"
       }
     }
@@ -98,9 +108,9 @@
   "respondToBashCommands": false,
   "showTurnDuration": false,
   "spinnerTipsEnabled": false,
-  "spinnerVerbs": {
-    "mode": "replace",
-    "verbs": ["WIP"]
+  "statusLine": {
+    "command": "node ~/.claude/plugins/data/terse-terse/context-meter.js",
+    "type": "command"
   },
   "theme": "custom:abyss"
 }
