@@ -12,6 +12,8 @@ require("conform").setup({
 		jsonc = { "prettierd", "prettier", stop_after_first = true },
 		markdown = { "prettierd", "prettier", stop_after_first = true },
 		c = { "clang-format" },
+		go = { "gofumpt" },
+		python = { "ruff_organize_imports", "ruff_format" },
 		sh = { "shfmt" },
 		bash = { "shfmt" },
 	},

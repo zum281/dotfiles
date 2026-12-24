@@ -12,12 +12,16 @@ local ensure_installed = {
 	"tailwindcss-language-server", -- tailwind_ls
 	"sqls", -- sql_ls
 	"rust-analyzer", -- rust_analyzer
+	"gopls", -- gopls
+	"pyright", -- pyright (python types)
+	"ruff", -- ruff (python lint LSP + formatter)
 
 	-- formatters
 	"stylua",
 	"prettierd",
 	"clang-format",
 	"shfmt",
+	"gofumpt",
 }
 
 local registry = require("mason-registry")

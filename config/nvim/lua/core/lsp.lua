@@ -37,6 +37,9 @@ vim.lsp.enable({
 	"tailwind_css_ls",
 	"sql_ls",
 	"rust_analyzer",
+	"gopls",
+	"pyright",
+	"ruff",
 })
 
 vim.diagnostic.config({
